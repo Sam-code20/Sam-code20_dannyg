@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Nuestra Historia - 5 Meses</title>
+    <style>
+        :root {
+            --pastel-pink: #ffdae9;
+            --pastel-blue: #d4f1f9;
+            --pastel-purple: #e8dff5;
+            --pastel-yellow: #fcf4dd;
+            --soft-text: #5a4a5e;
+            --white: #ffffff;
+        }
+
+        body { 
+            margin: 0; background-color: #fdf6f6; 
+            display: flex; justify-content: center; align-items: center; 
+            height: 100vh; font-family: 'Courier New', Courier, monospace;
+            color: var(--soft-text); overflow: hidden;
+        }
+
+        #game-screen {
+            position: relative;
+            width: 850px; height: 550px;
+            background: var(--white);
+            background-image: radial-gradient(var(--pastel-pink) 1px, transparent 1px);
+            background-size: 20px 20px; /* Fondo de puntitos tierno */
+            border: 8px solid var(--pastel-purple);
+            border-radius: 30px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(232, 223, 245, 0.8);
+        }
+
+        .level {
+            display: none; padding: 40px; height: 100%; box-sizing: border-box;
+            flex-direction: column; align-items: center; text-align: center;
+            animation: fadeIn 0.6s ease;
+        }
+
+        .active { display: flex; }
+
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+
+        h1 { font-size: 2.5rem; color: #ff85a1; text-shadow: 2px 2px var(--white); margin-bottom: 10px; }
+        h2 { color: #88d3ce; margin-bottom: 15px; }
+        p { font-size: 1.1rem; line-height: 1.6; color: var(--soft-text); font-weight: bold; }
+
+        /* Botones Redondeados y Pasteles */
+        .pixel-btn {
+            background-color: var(--pastel-pink);
+            border: 3px solid #ffb7c5;
+            border-radius: 50px;
+            color: #d85a77; padding: 12px 35px;
+            cursor: pointer; text-transform: uppercase;
+            font-weight: bold; margin-top: 20px;
+            box-shadow: 0 4px 0 #ffb7c5;
+            transition: 0.2s;
+        }
+        .pixel-btn:hover { transform: translateY(-2px); box-shadow: 0 6px 0 #ffb7c5; background-color: #ffe4ee; }
+        .pixel-btn:active { transform: translateY(2px); box-shadow: 0 1px 0 #ffb7c5; }
+
+        /* Cupones tipo Nube */
+        .coupon-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 15px; margin-top: 20px; }
+        .coupon {
+            background: var(--white); border: 3px solid var(--pastel-blue);
+            padding: 15px; border-radius: 20px;
+            font-weight: bold; font-size: 0.85rem;
+            color: #6fb9bd;
+            box-shadow: 4px 4px 0px var(--pastel-blue);
+        }
+
+        /* Marcos de Fotos Suaves */
+        .photo-frame {
+            border: 6px solid var(--white);
+            background-size: cover; background-position: center;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            border-radius: 25px;
+        }
+
+        .floating-heart { 
+            color: #ff85a1; font-size: 2rem; 
+            animation: float 2s infinite ease-in-out; 
+        }
+        @keyframes float { 
+            0%, 100% { transform: translateY(0); } 
+            50% { transform: translateY(-10px); } 
+        }
+    </style>
+</head>
+<body>
+
+<div id="game-screen">
+
+    <div class="level active" id="lvl1">
+        <div class="floating-heart">🌸</div>
+        <h1>¡FELICES 5 MESES!</h1>
+        <div class="photo-frame" style="width: 200px; height: 200px; background-image: url('pareja.jpeg');"></div>
+        <p style="margin-top: 20px;">Bienvenido de vuelta, <span style="color: #ff85a1;">AMOR</span></p>
+        <button class="pixel-btn" onclick="next(2)">ENTRAR AL JUEGO</button>
+    </div>
+
+    <div class="level" id="lvl2">
+        <h2 style="color: #ff85a1;">LOGRO: 5 MESES CONTIGO</h2>
+        <p>Gracias por ser la mejor parte de mis días. <br> A tu lado, cada nivel de la vida es más bonito y fácil de superar. Quiero agradecer porque apesar de yo no querer una relacion amorosa aqui me tiene haciendole detalles dia y noche, has sido el mejor novio y un gran hombre de estar a mi lado en todo este tiempo ¡Gracias por estos 5 meses de puro amor!</p>
+        <div style="font-size: 3rem;">✨🌷✨</div>
+        <button class="pixel-btn" onclick="next(3)">CONTINUAR</button>
+    </div>
+
+    <div class="level" id="lvl3">
+        <h2 style="color: #a29bfe;">POR QUÉ ME ENAMORÉ</h2>
+        <div style="display: flex; gap: 20px; align-items: center; justify-content: center;">
+            <div class="photo-frame" style="width: 160px; height: 160px; border-radius: 50%; background-image: url('el.jpeg');"></div>
+            <div style="text-align: left; background: var(--pastel-purple); padding: 15px; border-radius: 20px; border: 2px solid #fff;">
+                <p style="font-size: 0.9rem; margin: 0;">🎀 Por tu forma de mirarme.<br>🎀 Por tus abrazos que curan todo.<br><br>🎀 Por todo lo que has hecho por mi.<br><br>🎀 Porque apesar de todas las peleas siempre tratamos de buscar lo mejor.<br><br>🎀 Te amo por no haberse rendido conmigo<br>🎀 Por ser mi lugar seguro.</p>
+            </div>
+        </div>
+        <button class="pixel-btn" onclick="next(4)">VER MIS PREMIOS</button>
+    </div>
+
+    <div class="level" id="lvl4">
+        <h2 style="color: #88d3ce;">MIS CUPONES MÁGICOS</h2>
+        <div class="coupon-grid">
+            <div class="coupon">⭐ VALE POR: TU CENA FAVORITA</div>
+            <div class="coupon" style="border-color: var(--pastel-pink); color: #d85a77; box-shadow: 4px 4px 0px var(--pastel-pink);">⭐ VALE POR: MUCHOS MIMOS</div>
+            <div class="coupon" style="border-color: var(--pastel-yellow); color: #c4a456; box-shadow: 4px 4px 0px var(--pastel-yellow);">⭐ VALE POR: TARDE DE JUEGOS</div>
+            <div class="coupon">⭐ VALE POR: UN BESO INFINITO</div>
+        </div>
+        <button class="pixel-btn" onclick="next(5)">FINALIZAR NIVEL</button>
+    </div>
+
+    <div class="level" id="lvl5">
+        <h1 style="color: #ff85a1;">¡ERES EL GANADOR!</h1>
+        <div class="photo-frame" style="width: 180px; height: 180px; background-image: url('recuerdo.jpeg');"></div>
+        <p>Has desbloqueado mi corazón al 100%.<br><span style="font-size: 1.4rem;">Te amo infinito.</span></p>
+        <button class="pixel-btn" onclick="next(1)">REPETIR AVENTURA</button>
+    </div>
+
+</div>
+
+<script>
+    function next(lvl) {
+        const levels = document.querySelectorAll('.level');
+        levels.forEach(l => l.classList.remove('active'));
+        document.getElementById('lvl' + lvl).classList.add('active');
+    }
+</script>
+
+</body>
+</html>
